@@ -49,6 +49,14 @@ def f(x, nd=0):
     return f"{v:,.{nd}f}"
 
 
+def fb(x):
+    """Block-RAM count: whole tiles without a decimal, a RAMB18 as .5."""
+    try:
+        return f"{float(x):g}"
+    except (TypeError, ValueError):
+        return "n/a"
+
+
 def table():
     viv, qua = load("vivado"), load("quartus")
     head = "| Config | Parameters | LUT | FF | BRAM | DSP | Fmax (MHz) | Dynamic power (mW) |"
@@ -67,7 +75,7 @@ def table():
         except (KeyError, TypeError, ValueError):
             pw = "n/a"
         row = (f"| `{name}` | {params.replace(',', ', ') or '(defaults)'} | {lut} "
-               f"| {f(v.get('ff')) if v else 'n/a'} | {f(v.get('bram'), 1) if v else 'n/a'} "
+               f"| {f(v.get('ff')) if v else 'n/a'} | {fb(v.get('bram')) if v else 'n/a'} "
                f"| {f(v.get('dsp')) if v else 'n/a'} | {f(v.get('fmax_mhz')) if v else 'n/a'} | {pw} |")
         if qua:
             row += (f" {f(q.get('alm')) if q else 'n/a'} | {f(q.get('ff')) if q else 'n/a'} "

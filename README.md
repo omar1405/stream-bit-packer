@@ -217,19 +217,23 @@ FPGA place-and-route results for the configurations in [`ppa/configs.txt`](ppa/c
 <!-- PPA-TABLE:BEGIN -->
 | Config | Parameters | LUT | FF | BRAM | DSP | Fmax (MHz) | Dynamic power (mW) |
 |---|---|--:|--:|--:|--:|--:|--:|
-| `pack_n1_l16_w32` | N=1, L=16, W=32 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `pack_n2_l16_w32` | N=2, L=16, W=32 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `pack_n4_l16_w64` | N=4, L=16, W=64 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `pack_n8_l16_w64` | N=8, L=16, W=64 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `pack_n4_l32_w64` | N=4, L=32, W=64 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `peek16_w64` | W=64, PEEK=16 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `peek32_w64` | W=64, PEEK=32 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `fixed_n4_l16_w64` | N=4, L=16, W=64 | n/a | n/a | n/a | n/a | n/a | n/a |
+| `pack_n1_l16_w32` | N=1, L=16, W=32 | 254 (36 as RAM) | 377 | 0 | 0 | 561 | 15 |
+| `pack_n2_l16_w32` | N=2, L=16, W=32 | 419 (44 as RAM) | 512 | 0 | 0 | 561 | 27 |
+| `pack_n4_l16_w64` | N=4, L=16, W=64 | 932 (80 as RAM) | 957 | 0 | 0 | 561 | 59 |
+| `pack_n8_l16_w64` | N=8, L=16, W=64 | 1,829 (116 as RAM) | 1,516 | 0 | 0 | 507 | 129 |
+| `pack_n4_l32_w64` | N=4, L=32, W=64 | 1,655 (116 as RAM) | 1,476 | 0 | 0 | 546 | 118 |
+| `peek16_w64` | W=64, PEEK=16 | 801 (42 as RAM) | 192 | 0 | 0 | 433 | 52 |
+| `peek32_w64` | W=64, PEEK=32 | 1,091 (42 as RAM) | 226 | 0 | 0 | 407 | 41 |
+| `fixed_n4_l16_w64` | N=4, L=16, W=64 | 883 (131 as RAM) | 1,156 | 0 | 0 | 522 | 55 |
 
-- **Vivado**: Vivado, part `xczu7ev-ffvc1156-2-e` (ZCU104), out-of-context, placed and routed. Fmax = 1 / (clock period − WNS), capped by the clock pulse-width limit. BRAM counts RAMB36 tiles (a RAMB18 is 0.5).
+- **Vivado**: Vivado 2025.2, part `xczu7ev-ffvc1156-2-e` (ZCU104), out-of-context, placed and routed. Fmax = 1 / (clock period − WNS), capped by the clock pulse-width limit. BRAM counts RAMB36 tiles (a RAMB18 is 0.5).
 - **Dynamic power** is Vivado's vectorless estimate at the constrained clock, so compare it between configurations, not against measurements.
 - n/a means the run is missing or failed. Raw tool reports are not committed; the parsed CSV files are in [`ppa/results/`](ppa/results/).
 <!-- PPA-TABLE:END -->
+
+![LUTs, flip-flops and Fmax per configuration](docs/img/ppa.png)
+
+The packer's logic grows with the number of lanes and with the field width, because the prefix sum and the merge shifter both grow. Every packer configuration closes timing above 500 MHz; the three smallest are limited by the clock pulse-width limit of the device, not by a logic path. The variable-length unpacker is slower (407 to 433 MHz) because its window must move by the consumed length within one clock to deliver a symbol every clock, so a barrel shifter sits between the consume input and the window register.
 
 ## Verification
 
