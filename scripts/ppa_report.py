@@ -74,8 +74,11 @@ def table():
             pw = f(float(v["dyn_power_w"]) * 1000, 0)
         except (KeyError, TypeError, ValueError):
             pw = "n/a"
+        bram = fb(v.get("bram")) if v else "n/a"
+        if v and int(float(v.get("uram") or 0)):
+            bram += f" (+{f(v['uram'])} URAM)"
         row = (f"| `{name}` | {params.replace(',', ', ') or '(defaults)'} | {lut} "
-               f"| {f(v.get('ff')) if v else 'n/a'} | {fb(v.get('bram')) if v else 'n/a'} "
+               f"| {f(v.get('ff')) if v else 'n/a'} | {bram} "
                f"| {f(v.get('dsp')) if v else 'n/a'} | {f(v.get('fmax_mhz')) if v else 'n/a'} | {pw} |")
         if qua:
             row += (f" {f(q.get('alm')) if q else 'n/a'} | {f(q.get('ff')) if q else 'n/a'} "
@@ -86,8 +89,11 @@ def table():
     notes = [
         "",
         f"- **Vivado**: {any_v.get('tool', 'Vivado')}, part `{any_v.get('part', 'xczu7ev-ffvc1156-2-e')}` "
-        "(ZCU104), out-of-context, placed and routed. Fmax = 1 / (clock period − WNS), capped by the "
-        "clock pulse-width limit. BRAM counts RAMB36 tiles (a RAMB18 is 0.5).",
+        "(ZCU104), out-of-context, placed and routed. Fmax is the lowest of three limits: the worst logic "
+        "path, 1 / (clock period − WNS); the minimum clock period of the cells used, from the pulse-width "
+        "checks of the timing report (637 MHz for a RAMB36, 600 MHz for an UltraRAM); and the 775 MHz limit "
+        "of the clock buffer (DS925, speed grade -2), which an out-of-context run does not contain. BRAM counts "
+        "RAMB36 tiles (a RAMB18 is 0.5); UltraRAM blocks are listed beside it.",
         "- **Dynamic power** is Vivado's vectorless estimate at the constrained clock, so compare it "
         "between configurations, not against measurements.",
     ]
