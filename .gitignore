@@ -1,0 +1,32 @@
+# simulation and build output
+build/
+obj_dir/
+*.vvp
+*.vcd
+*.fst
+*.wlf
+work/
+transcript
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# PPA tool runs (raw vendor reports stay off GitHub; parsed CSVs are kept)
+ppa/runs/
+*.jou
+*.log
+*.str
+.Xil/
+qdb/
+dni/
+tmp-clearbox/
+
+# editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

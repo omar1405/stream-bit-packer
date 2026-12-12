@@ -1,0 +1,9 @@
+# NAME TOP CLK_NS PARAMS (comma-separated NAME=VALUE, or - for the defaults)
+pack_n1_l16_w32 bit_packer 2.5 N=1,L=16,W=32
+pack_n2_l16_w32 bit_packer 2.5 N=2,L=16,W=32
+pack_n4_l16_w64 bit_packer 2.5 N=4,L=16,W=64
+pack_n8_l16_w64 bit_packer 2.5 N=8,L=16,W=64
+pack_n4_l32_w64 bit_packer 2.5 N=4,L=32,W=64
+peek16_w64 bit_unpacker 2.5 W=64,PEEK=16
+peek32_w64 bit_unpacker 2.5 W=64,PEEK=32
+fixed_n4_l16_w64 bit_unpacker_fixed 2.5 N=4,L=16,W=64
