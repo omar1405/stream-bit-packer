@@ -208,7 +208,7 @@ For the PPA configurations of this repository:
 
 ![Measured packer throughput](docs/img/throughput.png)
 
-*RTL simulation of `bit_packer` with `N = 4`, `L = 16` and the sink always ready. All four fields of a beat have the same length, from 1 to 16 bits. The packer accepts every offered bit until the offered rate reaches `W` bits per clock, then the output is the limit.*
+*RTL simulation of `bit_packer` with `N = 4`, `L = 16` and the sink always ready. All four fields of a beat have the same length, from 1 to 16 bits. The packer accepts every offered bit until the offered rate reaches `W` bits per clock, then the output is the limit. The points there sit slightly above `W` because the run of 400 beats is timed up to the last accepted beat, when the packer still holds some bits.*
 
 ## PPA
 
